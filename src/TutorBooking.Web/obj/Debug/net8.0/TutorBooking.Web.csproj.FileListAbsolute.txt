@@ -61,3 +61,4 @@ C:\Users\Nout\Desktop\TutorBooking\src\TutorBooking.Web\obj\Debug\net8.0\refint\
 C:\Users\Nout\Desktop\TutorBooking\src\TutorBooking.Web\obj\Debug\net8.0\TutorBooking.Web.pdb
 C:\Users\Nout\Desktop\TutorBooking\src\TutorBooking.Web\obj\Debug\net8.0\TutorBooking.Web.genruntimeconfig.cache
 C:\Users\Nout\Desktop\TutorBooking\src\TutorBooking.Web\obj\Debug\net8.0\ref\TutorBooking.Web.dll
+C:\Users\Nout\Desktop\TutorBooking\src\TutorBooking.Web\obj\Debug\net8.0\TutorBooking.Web.sourcelink.json
