@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TutorBooking.Web.Data;
+using TutorBooking.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,13 @@ builder.Services
         o.ExpireTimeSpan = TimeSpan.FromHours(8);
         o.Cookie.HttpOnly = true;
     });
+
+// Паттерн «Стратегия» - правило отмены подменяется одной строкой
+builder.Services.AddScoped<ICancellationPolicy, StandardCancellationPolicy>();
+builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
+// Паттерн «Фасад» - единая точка входа для операций с бронированием
+builder.Services.AddScoped<BookingFacade>();
 
 var app = builder.Build();
 
