@@ -1,0 +1,35 @@
+@model List<Booking>
+@{ ViewData["Title"] = "Записи"; var now = (DateTime)ViewBag.Now; }
+<h1 class="h4 mb-3">Входящие бронирования</h1>
+@if (Model.Count == 0) { <div class="alert alert-info">Бронирований пока нет.</div> }
+else
+{
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Время</th><th>Ученик</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Slot.Start.ToString("dd.MM.yyyy HH:mm")–@b.Slot.End.ToString("HH:mm")</td>
+            <td>@b.Student.FullName</td>
+            <td>@b.Status.Name()</td>
+            <td class="text-end">
+                @if (b.Status == BookingStatus.Confirmed)
+                {
+                    <div class="d-inline-flex gap-1">
+                    @if (b.Slot.Start <= now)
+                    {
+                        <form asp-action="Complete" asp-route-id="@b.Id" method="post"><button class="btn btn-sm btn-outline-success">Проведено</button></form>
+                    }
+                    else
+                    {
+                        <form asp-action="Reject" asp-route-id="@b.Id" method="post" onsubmit="return confirm('Отклонить бронирование?')"><button class="btn btn-sm btn-outline-danger">Отклонить</button></form>
+                    }
+                    </div>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table></div>
+}

@@ -1,0 +1,16 @@
+@model CabinetIndexVm
+@{ ViewData["Title"] = "Кабинет репетитора"; }
+<h1 class="h4 mb-3">Кабинет репетитора</h1>
+<div class="alert @(Model.Status == ProfileStatus.Approved ? "alert-success" : Model.Status == ProfileStatus.Pending ? "alert-warning" : "alert-danger")">
+    Статус анкеты: <strong>@Model.Status.Name()</strong>
+    @if (Model.Status != ProfileStatus.Approved) { <span> — пока анкета не опубликована, ученики вас не видят.</span> }
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Completed</div><div class="text-muted">Проведено занятий</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Upcoming</div><div class="text-muted">Предстоящих</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Rating.ToString("0.0")</div><div class="text-muted">Рейтинг</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.ReviewCount</div><div class="text-muted">Отзывов</div></div></div></div>
+</div>
+<a class="btn btn-primary" asp-action="Profile">Редактировать анкету</a>
+<a class="btn btn-outline-primary" asp-action="Schedule">Расписание</a>
+<a class="btn btn-outline-primary" asp-action="Bookings">Записи</a>

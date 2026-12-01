@@ -1,0 +1,31 @@
+@model List<Slot>
+@{ ViewData["Title"] = "Расписание"; }
+<h1 class="h4 mb-3">Расписание</h1>
+<form asp-action="AddSlot" method="post" class="row g-2 align-items-end mb-4">
+    <div class="col-md-3"><label class="form-label">Дата</label><input type="date" name="date" class="form-control" required /></div>
+    <div class="col-md-3"><label class="form-label">Начало</label><input type="time" name="startTime" class="form-control" required /></div>
+    <div class="col-md-3"><label class="form-label">Длительность, мин</label><input type="number" name="durationMinutes" value="60" min="30" max="240" step="15" class="form-control" required /></div>
+    <div class="col-md-3"><button class="btn btn-primary w-100">Добавить слот</button></div>
+</form>
+@if (Model.Count == 0) { <div class="alert alert-info">Будущих слотов пока нет.</div> }
+else
+{
+<table class="table align-middle">
+    <thead><tr><th>Время</th><th>Состояние</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Start.ToString("dd.MM.yyyy HH:mm")–@s.End.ToString("HH:mm")</td>
+            <td>@if (s.IsBooked) { <span class="badge bg-warning text-dark">Занят</span> } else { <span class="badge bg-success">Свободен</span> }</td>
+            <td class="text-end">
+                @if (!s.IsBooked)
+                {
+                    <form asp-action="DeleteSlot" asp-route-id="@s.Id" method="post" onsubmit="return confirm('Удалить слот?')"><button class="btn btn-sm btn-outline-danger">Удалить</button></form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

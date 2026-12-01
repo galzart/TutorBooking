@@ -6,7 +6,6 @@ using TutorBooking.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// CSRF-защита для всех POST-запросов
 builder.Services.AddControllersWithViews(o =>
     o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
@@ -23,11 +22,10 @@ builder.Services
         o.Cookie.HttpOnly = true;
     });
 
-// Паттерн «Стратегия» - правило отмены подменяется одной строкой
 builder.Services.AddScoped<ICancellationPolicy, StandardCancellationPolicy>();
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
-// Паттерн «Фасад» - единая точка входа для операций с бронированием
+
 builder.Services.AddScoped<BookingFacade>();
 
 var app = builder.Build();

@@ -1,0 +1,38 @@
+@model TutorProfileVm
+@{ ViewData["Title"] = "Анкета"; }
+<h1 class="h4 mb-3">Моя анкета <span class="badge bg-secondary">@Model.Status.Name()</span></h1>
+<form asp-action="Profile" method="post" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Education" class="form-label"></label><input asp-for="Education" class="form-control" /><span asp-validation-for="Education" class="text-danger"></span></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="ExperienceYears" class="form-label"></label><input asp-for="ExperienceYears" class="form-control" /><span asp-validation-for="ExperienceYears" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="PricePerHour" class="form-label"></label><input asp-for="PricePerHour" class="form-control" /><span asp-validation-for="PricePerHour" class="text-danger"></span></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="Format" class="form-label"></label>
+            <select asp-for="Format" class="form-select">
+                <option value="@((int)LessonFormat.Online)">Онлайн</option>
+                <option value="@((int)LessonFormat.Offline)">Офлайн</option>
+                <option value="@((int)LessonFormat.Both)">Онлайн и офлайн</option>
+            </select></div>
+        <div class="col-md-6 mb-3"><label asp-for="CityId" class="form-label"></label>
+            <select asp-for="CityId" class="form-select">
+                <option value="">— не указан —</option>
+                @foreach (var c in Model.Cities) { <option value="@c.Id" selected="@(Model.CityId == c.Id)">@c.Name</option> }
+            </select></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Предметы</label>
+        <div>
+        @foreach (var s in Model.Subjects)
+        {
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="SelectedSubjects" value="@s.Id" id="sub@(s.Id)" checked="@Model.SelectedSubjects.Contains(s.Id)" />
+                <label class="form-check-label" for="sub@(s.Id)">@s.Name</label>
+            </div>
+        }
+        </div>
+    </div>
+    <button class="btn btn-primary">Сохранить и отправить на модерацию</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

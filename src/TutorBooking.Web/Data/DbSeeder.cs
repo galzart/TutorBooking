@@ -25,7 +25,6 @@ public static class DbSeeder
         db.Cities.AddRange(cities);
         db.SaveChanges();
 
-        // Демо-аккаунты (пароли указаны в README)
         db.Users.Add(new User { Email = "admin@tutor.local", FullName = "Администратор",
             PasswordHash = PasswordService.Hash("Admin123!"), RoleId = admin.Id });
         var demoStudent = new User { Email = "student@tutor.local", FullName = "Иван Петров",
