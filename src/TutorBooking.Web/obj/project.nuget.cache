@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "GX98IvgyYAs=",
+  "dgSpecHash": "Jx4tVYDL5hQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\Nout\\Desktop\\TutorBooking\\src\\TutorBooking.Web\\TutorBooking.Web.csproj",
   "expectedPackageFiles": [
@@ -25,7 +25,8 @@
     "C:\\Users\\Nout\\.nuget\\packages\\sqlitepclraw.core\\2.1.6\\sqlitepclraw.core.2.1.6.nupkg.sha512",
     "C:\\Users\\Nout\\.nuget\\packages\\sqlitepclraw.lib.e_sqlite3\\2.1.6\\sqlitepclraw.lib.e_sqlite3.2.1.6.nupkg.sha512",
     "C:\\Users\\Nout\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.6\\sqlitepclraw.provider.e_sqlite3.2.1.6.nupkg.sha512",
-    "C:\\Users\\Nout\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512"
+    "C:\\Users\\Nout\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512",
+    "C:\\Users\\Nout\\.nuget\\packages\\xunit.runner.visualstudio\\4.0.2\\xunit.runner.visualstudio.4.0.2.nupkg.sha512"
   ],
   "logs": []
 }

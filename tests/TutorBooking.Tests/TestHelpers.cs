@@ -1,3 +1,4 @@
+using Xunit;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using TutorBooking.Web.Data;
@@ -6,12 +7,11 @@ using TutorBooking.Web.Services;
 
 namespace TutorBooking.Tests;
 
-public class FakeClock : IClock
+public class FakeClockk : IClock
 {
     public DateTime Now { get; set; } = new(2026, 11, 11, 12, 0, 0);
 }
 
-/// <summary>БД SQLite в памяти: живёт, пока открыто соединение.</summary>
 public sealed class TestDb : IDisposable
 {
     private readonly SqliteConnection _conn = new("DataSource=:memory:");
