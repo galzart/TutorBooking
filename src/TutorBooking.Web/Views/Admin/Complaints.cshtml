@@ -1,0 +1,28 @@
+@model List<Complaint>
+@{ ViewData["Title"] = "Жалобы"; }
+<h1 class="h4 mb-3">Жалобы пользователей</h1>
+@if (Model.Count == 0) { <div class="alert alert-info">Жалоб нет.</div> }
+else
+{
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Дата</th><th>От кого</th><th>На кого</th><th>Текст</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr class="@(c.IsResolved ? "text-muted" : "")">
+            <td>@c.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@c.Author.FullName</td>
+            <td>@c.TutorProfile.User.FullName</td>
+            <td>@c.Text</td>
+            <td class="text-end">
+                @if (!c.IsResolved)
+                {
+                    <form asp-action="Resolve" asp-route-id="@c.Id" method="post"><button class="btn btn-sm btn-outline-success">Рассмотрена</button></form>
+                }
+                else { <span class="badge bg-secondary">Закрыта</span> }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table></div>
+}

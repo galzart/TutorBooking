@@ -1,0 +1,30 @@
+@model List<TutorProfile>
+@{ ViewData["Title"] = "Модерация анкет"; }
+<h1 class="h4 mb-3">Модерация анкет</h1>
+<div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Репетитор</th><th>Предметы</th><th>Город</th><th>Цена</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.User.FullName<div class="text-muted small">@p.Education</div></td>
+            <td>@string.Join(", ", p.Subjects.Select(s => s.Subject.Name))</td>
+            <td>@(p.City?.Name ?? "—")</td>
+            <td>@p.PricePerHour ₽</td>
+            <td>@p.Status.Name()</td>
+            <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                @if (p.Status != ProfileStatus.Approved)
+                {
+                    <form asp-action="Approve" asp-route-id="@p.Id" method="post"><button class="btn btn-sm btn-success">Одобрить</button></form>
+                }
+                @if (p.Status != ProfileStatus.Rejected)
+                {
+                    <form asp-action="Reject" asp-route-id="@p.Id" method="post"><button class="btn btn-sm btn-outline-danger">Отклонить</button></form>
+                }
+                </div>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table></div>

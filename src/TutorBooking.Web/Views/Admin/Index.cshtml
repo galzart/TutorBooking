@@ -1,0 +1,13 @@
+@model AdminIndexVm
+@{ ViewData["Title"] = "Панель администратора"; }
+<h1 class="h4 mb-3">Панель администратора</h1>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Users</div><div class="text-muted">Пользователей</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Tutors</div><div class="text-muted">Репетиторов</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.Bookings</div><div class="text-muted">Бронирований</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.PendingProfiles</div><div class="text-muted">Анкет на модерации</div></div></div></div>
+    <div class="col-6 col-md"><div class="card text-center"><div class="card-body"><div class="fs-3">@Model.OpenComplaints</div><div class="text-muted">Открытых жалоб</div></div></div></div>
+</div>
+<a class="btn btn-primary" asp-action="Profiles">Модерация анкет</a>
+<a class="btn btn-outline-primary" asp-action="Dictionaries">Справочники</a>
+<a class="btn btn-outline-primary" asp-action="Complaints">Жалобы</a>

@@ -28,6 +28,13 @@
                     <li class="nav-item"><a class="nav-link" asp-controller="Cabinet" asp-action="Schedule">Расписание</a></li>
                     <li class="nav-item"><a class="nav-link" asp-controller="Cabinet" asp-action="Bookings">Записи</a></li>
                 }
+                @if (User.IsInRole(RoleNames.Admin))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Панель</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Profiles">Анкеты</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Dictionaries">Справочники</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Complaints">Жалобы</a></li>
+                }
             </ul>
             <ul class="navbar-nav align-items-center">
                 @if (User.Identity?.IsAuthenticated == true)

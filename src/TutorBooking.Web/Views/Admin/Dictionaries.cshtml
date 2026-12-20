@@ -1,0 +1,35 @@
+@model DictionariesVm
+@{ ViewData["Title"] = "Справочники"; }
+<h1 class="h4 mb-3">Справочники</h1>
+<div class="row g-4">
+    <div class="col-md-6">
+        <h2 class="h5">Предметы</h2>
+        <form asp-action="AddSubject" method="post" class="input-group mb-3">
+            <input name="name" class="form-control" maxlength="80" placeholder="Новый предмет" required />
+            <button class="btn btn-primary">Добавить</button>
+        </form>
+        <ul class="list-group">
+        @foreach (var s in Model.Subjects)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">@s.Name
+                <form asp-action="DeleteSubject" asp-route-id="@s.Id" method="post" onsubmit="return confirm('Удалить предмет?')"><button class="btn btn-sm btn-outline-danger">Удалить</button></form>
+            </li>
+        }
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">Города</h2>
+        <form asp-action="AddCity" method="post" class="input-group mb-3">
+            <input name="name" class="form-control" maxlength="80" placeholder="Новый город" required />
+            <button class="btn btn-primary">Добавить</button>
+        </form>
+        <ul class="list-group">
+        @foreach (var c in Model.Cities)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">@c.Name
+                <form asp-action="DeleteCity" asp-route-id="@c.Id" method="post" onsubmit="return confirm('Удалить город?')"><button class="btn btn-sm btn-outline-danger">Удалить</button></form>
+            </li>
+        }
+        </ul>
+    </div>
+</div>
