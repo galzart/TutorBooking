@@ -1,0 +1,16 @@
+@model List<(string Text, DateTime CreatedAt, bool IsRead)>
+@{ ViewData["Title"] = "Уведомления"; }
+<h1 class="h4 mb-3">Уведомления</h1>
+@if (Model.Count == 0) { <div class="alert alert-info">Уведомлений пока нет.</div> }
+else
+{
+<ul class="list-group">
+@foreach (var n in Model)
+{
+    <li class="list-group-item @(n.IsRead ? "" : "list-group-item-primary")">
+        <div>@n.Text</div>
+        <div class="small text-muted">@n.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+    </li>
+}
+</ul>
+}
