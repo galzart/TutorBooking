@@ -1,5 +1,19 @@
-@{ ViewData["Title"] = "Главная"; }
+@{ ViewData["Title"] = "Главная"; var subjects = (List<Subject>)ViewBag.Subjects; }
 <div class="p-5 mb-4 bg-light rounded-3">
-    <h1 class="display-6">Сайт поиска и бронирования занятий у репетиторов</h1>
-    <p class="lead">Находите репетитора и записывайтесь на занятия онлайн.</p>
+    <h1 class="display-6">Найдите репетитора и забронируйте занятие за минуту</h1>
+    <p class="lead">Смотрите свободное время репетитора и записывайтесь без долгой переписки - подтверждение приходит сразу.</p>
+    <form method="get" asp-controller="Tutors" asp-action="Index" class="row g-2">
+        <div class="col-md-5">
+            <select name="SubjectId" class="form-select">
+                <option value="">Любой предмет</option>
+                @foreach (var s in subjects) { <option value="@s.Id">@s.Name</option> }
+            </select>
+        </div>
+        <div class="col-md-3"><button class="btn btn-primary w-100">Искать</button></div>
+    </form>
+</div>
+<div class="row text-center">
+    <div class="col-md-4"><h5>Фильтры</h5><p class="text-muted">Предмет, цена, опыт, формат и рейтинг.</p></div>
+    <div class="col-md-4"><h5>Живое расписание</h5><p class="text-muted">Свободные слоты видны сразу.</p></div>
+    <div class="col-md-4"><h5>Автоподтверждение</h5><p class="text-muted">Запись подтверждается мгновенно.</p></div>
 </div>

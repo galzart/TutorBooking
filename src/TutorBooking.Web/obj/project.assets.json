@@ -1073,11 +1073,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Nout\\Desktop\\TutorBooking\\src\\TutorBooking.Web\\TutorBooking.Web.csproj",
+      "projectUniqueName": "C:\\Users\\Nout\\Desktop\\tb\\src\\TutorBooking.Web\\TutorBooking.Web.csproj",
       "projectName": "TutorBooking.Web",
-      "projectPath": "C:\\Users\\Nout\\Desktop\\TutorBooking\\src\\TutorBooking.Web\\TutorBooking.Web.csproj",
+      "projectPath": "C:\\Users\\Nout\\Desktop\\tb\\src\\TutorBooking.Web\\TutorBooking.Web.csproj",
       "packagesPath": "C:\\Users\\Nout\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Nout\\Desktop\\TutorBooking\\src\\TutorBooking.Web\\obj\\",
+      "outputPath": "C:\\Users\\Nout\\Desktop\\tb\\src\\TutorBooking.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -16,6 +16,11 @@
         </button>
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" asp-controller="Tutors" asp-action="Index">Найти репетитора</a></li>
+                @if (User.IsInRole(RoleNames.Student))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Bookings" asp-action="My">Мои занятия</a></li>
+                }
                 @if (User.IsInRole(RoleNames.Tutor))
                 {
                     <li class="nav-item"><a class="nav-link" asp-controller="Cabinet" asp-action="Index">Кабинет</a></li>

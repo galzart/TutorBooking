@@ -1,0 +1,16 @@
+@model ReviewFormVm
+@{ ViewData["Title"] = "Отзыв"; }
+<div class="row"><div class="col-md-6">
+<h1 class="h4 mb-3">Отзыв о занятии</h1>
+<form asp-action="Review" method="post">
+    <input type="hidden" asp-for="BookingId" />
+    <div class="mb-3"><label asp-for="Rating" class="form-label"></label>
+        <select asp-for="Rating" class="form-select">
+            @for (int i = 5; i >= 1; i--) { <option value="@i">@i</option> }
+        </select><span asp-validation-for="Rating" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Text" class="form-label"></label><textarea asp-for="Text" rows="4" class="form-control"></textarea><span asp-validation-for="Text" class="text-danger"></span></div>
+    <button class="btn btn-primary">Отправить</button>
+    <a asp-action="My" class="btn btn-link">Отмена</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

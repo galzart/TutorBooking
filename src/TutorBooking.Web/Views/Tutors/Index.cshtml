@@ -1,0 +1,55 @@
+@model TutorsIndexVm
+@{ ViewData["Title"] = "Поиск репетитора"; var f = Model.Filter; }
+<div class="row">
+<div class="col-lg-3 mb-3">
+    <form method="get" class="card card-body">
+        <h2 class="h5">Фильтры</h2>
+        <div class="mb-2"><label class="form-label">Предмет</label>
+            <select name="SubjectId" class="form-select">
+                <option value="">Любой</option>
+                @foreach (var s in Model.Subjects) { <option value="@s.Id" selected="@(f.SubjectId == s.Id)">@s.Name</option> }
+            </select></div>
+        <div class="mb-2"><label class="form-label">Город</label>
+            <select name="CityId" class="form-select">
+                <option value="">Любой</option>
+                @foreach (var c in Model.Cities) { <option value="@c.Id" selected="@(f.CityId == c.Id)">@c.Name</option> }
+            </select></div>
+        <div class="mb-2"><label class="form-label">Цена за час до, руб.</label>
+            <input type="number" min="0" name="MaxPrice" value="@f.MaxPrice" class="form-control" /></div>
+        <div class="mb-2"><label class="form-label">Опыт от, лет</label>
+            <input type="number" min="0" name="MinExperience" value="@f.MinExperience" class="form-control" /></div>
+        <div class="mb-2"><label class="form-label">Формат</label>
+            <select name="Format" class="form-select">
+                <option value="">Любой</option>
+                <option value="0" selected="@(f.Format == LessonFormat.Online)">Онлайн</option>
+                <option value="1" selected="@(f.Format == LessonFormat.Offline)">Офлайн</option>
+            </select></div>
+        <div class="mb-3"><label class="form-label">Рейтинг от</label>
+            <select name="MinRating" class="form-select">
+                <option value="">Любой</option>
+                @foreach (var r in new[] { 3, 4, 5 }) { <option value="@r" selected="@(f.MinRating == r)">@r и выше</option> }
+            </select></div>
+        <button class="btn btn-primary">Применить</button>
+        <a asp-action="Index" class="btn btn-link">Сбросить</a>
+    </form>
+</div>
+<div class="col-lg-9">
+    <h1 class="h4 mb-3">Репетиторы (@Model.Tutors.Count)</h1>
+    @if (Model.Tutors.Count == 0) { <div class="alert alert-info">По вашему запросу никого не найдено.</div> }
+    @foreach (var t in Model.Tutors)
+    {
+        <div class="card tutor-card mb-3"><div class="card-body d-flex justify-content-between flex-wrap">
+            <div>
+                <h2 class="h5"><a asp-action="Details" asp-route-id="@t.Id">@t.FullName</a></h2>
+                <div class="text-muted">@string.Join(", ", t.Subjects)</div>
+                <div class="small">Опыт: @t.Experience лет · @t.Format.Name() @(t.City != null ? "· " + t.City : "")</div>
+                <div class="rating">@(t.ReviewCount > 0 ? $"★ {t.Rating:0.0} ({t.ReviewCount})" : "Пока нет отзывов")</div>
+            </div>
+            <div class="text-end">
+                <div class="h5">@t.Price ₽/час</div>
+                <a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@t.Id">Расписание и запись</a>
+            </div>
+        </div></div>
+    }
+</div>
+</div>
