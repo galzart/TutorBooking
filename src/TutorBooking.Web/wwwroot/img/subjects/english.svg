@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 16h112a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14H78l-24 20V86H24A14 14 0 0 1 10 72V30A14 14 0 0 1 24 16z" fill="var(--b,#e4ff4f)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Manrope,DejaVu Sans,Arial,sans-serif" font-size="38" font-weight="800" fill="#0b0b0b">Aa</text>
+<path d="M110 74h106a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14h-10v20l-26-20h-70a14 14 0 0 1-14-14V88a14 14 0 0 1 14-14z" fill="var(--a,#0b0b0b)" stroke="var(--bg,#f4f5f6)" stroke-width="6"/>
+<text x="168" y="118" text-anchor="middle" font-family="Manrope,DejaVu Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="var(--c,#fff)">Hi!</text>
+</svg>

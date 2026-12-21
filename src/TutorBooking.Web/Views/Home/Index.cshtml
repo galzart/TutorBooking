@@ -1,3 +1,5 @@
+@using TutorBooking.Web.Services
+@inject IWebHostEnvironment Env
 @{ ViewData["Title"] = "Главная"; var subjects = (List<Subject>)ViewBag.Subjects; }
 
 <section class="hero-grid">
@@ -14,6 +16,7 @@
         <div class="hero-note">Свободное время репетиторов видно сразу, запись подтверждается автоматически.</div>
     </div>
     <div class="hero-visual">
+        <div class="hero-art" aria-hidden="true">@SvgArt.Hero(Env)</div>
         <div class="hero-chip tl"><b>Расписание</b>Свободные слоты на каждый день</div>
         <div class="hero-chip br"><b>Запись</b>Подтверждение без переписки</div>
     </div>
@@ -39,6 +42,7 @@
         var s = subjects[i];
         var cls = "c" + (i % 4);
         <a class="subject-card @cls" asp-controller="Tutors" asp-action="Index" asp-route-SubjectId="@s.Id">
+            <div class="subject-art" aria-hidden="true">@SvgArt.Subject(Env, s.Name)</div>
             <h3>@s.Name</h3>
             <span class="go">Найти репетитора →</span>
         </a>

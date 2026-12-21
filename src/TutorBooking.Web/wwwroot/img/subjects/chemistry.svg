@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="fl"><path d="M104 46L48 124Q42 136 56 136H184Q198 136 192 124L136 46z"/></clipPath></defs>
+<g clip-path="url(#fl)"><rect x="30" y="92" width="180" height="50" fill="var(--b,#e4ff4f)"/></g>
+<path d="M104 14v32L48 124Q42 136 56 136H184Q198 136 192 124L136 46V14" stroke="var(--a,#0b0b0b)" stroke-width="7"/>
+<path d="M94 14h52" stroke="var(--a,#0b0b0b)" stroke-width="9"/>
+<circle cx="112" cy="116" r="7" fill="var(--a,#0b0b0b)"/><circle cx="140" cy="106" r="5" fill="var(--c,#fff)" stroke="var(--a,#0b0b0b)" stroke-width="3"/><circle cx="128" cy="124" r="4" fill="var(--a,#0b0b0b)"/>
+<circle cx="128" cy="32" r="6" stroke="var(--a,#0b0b0b)" stroke-width="4"/><circle cx="142" cy="14" r="4" fill="var(--a,#0b0b0b)" stroke="none" opacity="0"/>
+<path d="M200 22l15 9v18l-15 9-15-9V31z" stroke="var(--a,#0b0b0b)" stroke-width="6"/>
+<path d="M36 36l9 5v10l-9 5-9-5V41z" fill="var(--b,#e4ff4f)" stroke="var(--a,#0b0b0b)" stroke-width="4"/>
+</svg>
