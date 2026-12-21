@@ -14,6 +14,7 @@
         <nav class="site-nav">
             <ul class="nav-group">
                 <li><a class="nav-pill" asp-controller="Tutors" asp-action="Index">Найти репетитора</a></li>
+                <li><a class="nav-pill" asp-controller="Home" asp-action="About">О проекте</a></li>
                 @if (User.IsInRole(RoleNames.Student))
                 {
                     <li><a class="nav-pill" asp-controller="Bookings" asp-action="My">Мои занятия</a></li>

@@ -16,5 +16,8 @@ public class HomeController : Controller
         return View();
     }
 
+    // Окно с информацией о курсовом проекте (пункт меню «О проекте»)
+    public IActionResult About() => View();
+
     public IActionResult Error() => View();
 }
