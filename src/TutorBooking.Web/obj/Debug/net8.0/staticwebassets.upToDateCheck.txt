@@ -1,4 +1,3 @@
-wwwroot\css\site.css
 wwwroot\img\hero.svg
 wwwroot\img\subjects\biology.svg
 wwwroot\img\subjects\chemistry.svg
@@ -8,3 +7,5 @@ wwwroot\img\subjects\math.svg
 wwwroot\img\subjects\physics.svg
 wwwroot\img\subjects\russian.svg
 wwwroot\img\subjects\social.svg
+wwwroot\uploads\tutors\.gitkeep
+wwwroot\css\site.css

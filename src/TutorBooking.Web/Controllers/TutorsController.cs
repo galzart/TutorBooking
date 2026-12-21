@@ -12,7 +12,8 @@ public class TutorsController : Controller
 {
     private readonly AppDbContext _db;
     private readonly IClock _clock;
-    public TutorsController(AppDbContext db, IClock clock) { _db = db; _clock = clock; }
+    private readonly TutorPhotos _photos;
+    public TutorsController(AppDbContext db, IClock clock, TutorPhotos photos) { _db = db; _clock = clock; _photos = photos; }
 
     // Поиск репетиторов с фильтрацией
     public async Task<IActionResult> Index([FromQuery] TutorFilterVm filter)
@@ -42,6 +43,8 @@ public class TutorsController : Controller
             Rating = t.Reviews.Average(r => (double?)r.Rating) ?? 0,
             ReviewCount = t.Reviews.Count
         }).ToListAsync();
+
+        foreach (var card in cards) card.PhotoUrl = _photos.GetUrl(card.Id);
 
         if (filter.MinRating.HasValue)
             cards = cards.Where(c => c.Rating >= filter.MinRating.Value).ToList();
@@ -87,7 +90,8 @@ public class TutorsController : Controller
                 City = t.City?.Name,
                 Subjects = t.Subjects.Select(s => s.Subject.Name).ToList(),
                 Rating = t.Reviews.Count == 0 ? 0 : t.Reviews.Average(r => r.Rating),
-                ReviewCount = t.Reviews.Count
+                ReviewCount = t.Reviews.Count,
+                PhotoUrl = _photos.GetUrl(t.Id)
             },
             Description = t.Description,
             Education = t.Education,

@@ -14,9 +14,10 @@ public class CabinetController : Controller
     private readonly AppDbContext _db;
     private readonly BookingFacade _facade;
     private readonly IClock _clock;
+    private readonly TutorPhotos _photos;
 
-    public CabinetController(AppDbContext db, BookingFacade facade, IClock clock)
-    { _db = db; _facade = facade; _clock = clock; }
+    public CabinetController(AppDbContext db, BookingFacade facade, IClock clock, TutorPhotos photos)
+    { _db = db; _facade = facade; _clock = clock; _photos = photos; }
 
     private async Task<TutorProfile> GetProfileAsync()
     {
@@ -56,15 +57,22 @@ public class CabinetController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Profile(TutorProfileVm vm)
+    public async Task<IActionResult> Profile(TutorProfileVm vm, IFormFile? photo, bool removePhoto)
     {
         var p = await GetProfileAsync();
+        string? photoError = null;
+        if (ModelState.IsValid && photo is { Length: > 0 })
+            photoError = await _photos.SaveAsync(p.Id, photo);
+        if (photoError != null) ModelState.AddModelError("", photoError);
+
         if (!ModelState.IsValid)
         {
             await FillListsAsync(vm);
             vm.Status = p.Status;
+            await FillPhotoAsync(vm, p);
             return View(vm);
         }
+        if (removePhoto && photo is not { Length: > 0 }) _photos.Delete(p.Id);
 
         p.Description = vm.Description?.Trim() ?? "";
         p.Education = vm.Education?.Trim() ?? "";
@@ -176,7 +184,14 @@ public class CabinetController : Controller
             SelectedSubjects = p.Subjects.Select(s => s.SubjectId).ToList()
         };
         await FillListsAsync(vm);
+        await FillPhotoAsync(vm, p);
         return vm;
+    }
+
+    private async Task FillPhotoAsync(TutorProfileVm vm, TutorProfile p)
+    {
+        vm.FullName = await _db.Users.Where(u => u.Id == p.UserId).Select(u => u.FullName).FirstAsync();
+        vm.PhotoUrl = _photos.GetUrl(p.Id);
     }
 
     private async Task FillListsAsync(TutorProfileVm vm)

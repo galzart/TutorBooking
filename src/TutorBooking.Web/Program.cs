@@ -26,6 +26,7 @@ builder.Services
 // Паттерн «Стратегия» - правило отмены подменяется одной строкой
 builder.Services.AddScoped<ICancellationPolicy, StandardCancellationPolicy>();
 builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddSingleton<TutorPhotos>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 // Паттерн «Фасад» - единая точка входа для операций с бронированием
 builder.Services.AddScoped<BookingFacade>();

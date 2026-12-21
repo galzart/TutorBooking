@@ -1,8 +1,20 @@
 @model TutorProfileVm
 @{ ViewData["Title"] = "Анкета"; }
 <h1 class="h4 mb-3">Моя анкета <span class="badge bg-secondary">@Model.Status.Name()</span></h1>
-<form asp-action="Profile" method="post" class="col-lg-8">
+<form asp-action="Profile" method="post" enctype="multipart/form-data" class="col-lg-8">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3 d-flex gap-3 align-items-center">
+        <partial name="_Avatar" model='new AvatarVm(Model.FullName, Model.PhotoUrl, "lg")' />
+        <div>
+            <label for="photo" class="form-label">Фото</label>
+            <input type="file" id="photo" name="photo" class="form-control" accept="image/jpeg,image/png,image/webp" />
+            <div class="form-text">JPG, PNG или WebP, до 3 МБ. Лучше квадратное фото лица.</div>
+            @if (Model.PhotoUrl != null)
+            {
+                <div class="form-check mt-1"><input class="form-check-input" type="checkbox" name="removePhoto" value="true" id="removePhoto" /><label class="form-check-label" for="removePhoto">Удалить текущее фото</label></div>
+            }
+        </div>
+    </div>
     <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
     <div class="mb-3"><label asp-for="Education" class="form-label"></label><input asp-for="Education" class="form-control" /><span asp-validation-for="Education" class="text-danger"></span></div>
     <div class="row">

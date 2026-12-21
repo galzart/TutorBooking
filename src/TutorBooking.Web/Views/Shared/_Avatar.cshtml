@@ -1,0 +1,13 @@
+@model AvatarVm
+@{
+    var parts = Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = string.Concat(parts.Take(2).Select(w => char.ToUpper(w[0])));
+}
+@if (!string.IsNullOrEmpty(Model.Url))
+{
+    <img class="avatar @Model.Size" src="@Model.Url" alt="@Model.Name" />
+}
+else
+{
+    <span class="avatar @Model.Size placeholder" role="img" aria-label="@Model.Name">@initials</span>
+}

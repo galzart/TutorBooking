@@ -52,7 +52,11 @@ public class TutorCardVm
     public List<string> Subjects { get; set; } = new();
     public double Rating { get; set; }
     public int ReviewCount { get; set; }
+    public string? PhotoUrl { get; set; }
 }
+
+/// <summary>Аватар: фото или кружок с инициалами. Size: sm, md, lg.</summary>
+public record AvatarVm(string Name, string? Url, string Size = "md");
 
 public class TutorsIndexVm
 {
@@ -94,6 +98,8 @@ public class TutorProfileVm
     public List<Subject> Subjects { get; set; } = new();
     public List<City> Cities { get; set; } = new();
     public ProfileStatus Status { get; set; }
+    public string FullName { get; set; } = "";
+    public string? PhotoUrl { get; set; }
 }
 
 public class ReviewFormVm

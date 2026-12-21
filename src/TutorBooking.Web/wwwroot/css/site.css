@@ -182,3 +182,10 @@ h1.h3, h1.h4 { font-weight: 600; }
 .hero-chip { z-index: 1; }
 .hero-art svg text { font-family: var(--bs-body-font-family); }
 @media (max-width: 991.98px) { .hero-art svg { object-fit: cover; } }
+
+/* ===== Этап 17. Фото репетиторов ===== */
+.avatar { border-radius: 50%; object-fit: cover; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.avatar.sm { width: 2.75rem; height: 2.75rem; font-size: 1rem; }
+.avatar.md { width: 4.5rem; height: 4.5rem; font-size: 1.5rem; }
+.avatar.lg { width: 8rem; height: 8rem; font-size: 2.6rem; }
+.avatar.placeholder { background: var(--lime); color: var(--ink); font-weight: 700; letter-spacing: .02em; }
