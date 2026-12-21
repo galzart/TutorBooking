@@ -114,3 +114,37 @@ body { font-family: var(--bs-body-font-family); color: #111; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-card, .hero-visual { min-height: 18rem; }
 }
+
+/* ===== Этап 13. Главная: блок «таблеток», предметы, шаги записи ===== */
+.pills-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 2.5rem 0; }
+.big-pill {
+  display: flex; align-items: center; justify-content: center; min-height: 7rem; padding: 0 1rem; border-radius: 999px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .02em; text-align: center;
+}
+.big-pill.lime { background: var(--lime); font-size: 1.8rem; }
+.big-pill.silver { background: linear-gradient(135deg, #f2f2f2, #bdbdbd 50%, #f2f2f2); }
+.big-pill.black { background: var(--ink); color: #fff; }
+.big-pill.gray { background: var(--gray); }
+.section-title { font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin: 3rem 0 1.25rem; }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .75rem; }
+.subject-card {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem; min-height: 16rem;
+  padding: 1.25rem; border-radius: var(--radius); text-decoration: none; color: #111;
+}
+.subject-card h3 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.subject-card .go { display: inline-block; align-self: flex-start; background: var(--ink); color: #fff; border-radius: 999px; padding: .4rem 1rem; font-size: .85rem; font-weight: 600; }
+.subject-card.c0 { background: var(--ink); color: #fff; }
+.subject-card.c0 .go { background: #fff; color: #000; }
+.subject-card.c1, .subject-card.c3 { background: var(--lime); }
+.subject-card.c2 { background: var(--soft); }
+.steps { border-top: 1px solid #111; }
+.step-row { display: grid; grid-template-columns: 1.2fr 2fr auto; align-items: center; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid #111; }
+.step-row .name { font-size: 1.3rem; font-weight: 500; }
+.step-row .desc { color: #444; font-size: .9rem; }
+.round-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--soft); color: #111; text-decoration: none; }
+.round-btn:hover { background: var(--lime); color: #111; }
+@media (max-width: 767.98px) {
+  .pills-row { grid-template-columns: 1fr 1fr; }
+  .step-row { grid-template-columns: 1fr auto; }
+  .step-row .desc { grid-column: 1; }
+}

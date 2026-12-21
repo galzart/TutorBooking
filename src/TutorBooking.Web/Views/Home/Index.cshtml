@@ -24,3 +24,47 @@
     <p>Выберите предмет, посмотрите свободное время репетитора и забронируйте занятие в пару кликов.</p>
     <a class="btn-ghost" asp-controller="Tutors" asp-action="Index">Найти репетитора</a>
 </section>
+
+<section class="pills-row">
+    <div class="big-pill lime">Выбирайте</div>
+    <div class="big-pill silver">Записывайтесь</div>
+    <div class="big-pill black">Занимайтесь</div>
+    <div class="big-pill gray">К результату</div>
+</section>
+
+<h2 class="section-title">Предметы</h2>
+<section class="subject-grid">
+    @for (int i = 0; i < subjects.Count; i++)
+    {
+        var s = subjects[i];
+        var cls = "c" + (i % 4);
+        <a class="subject-card @cls" asp-controller="Tutors" asp-action="Index" asp-route-SubjectId="@s.Id">
+            <h3>@s.Name</h3>
+            <span class="go">Найти репетитора →</span>
+        </a>
+    }
+</section>
+
+<h2 class="section-title">Как записаться на занятие</h2>
+<section class="steps">
+    <div class="step-row">
+        <div class="name">Выбор репетитора</div>
+        <div class="desc">Фильтры по предмету, цене, опыту, формату занятий и рейтингу.</div>
+        <a class="round-btn" asp-controller="Tutors" asp-action="Index">→</a>
+    </div>
+    <div class="step-row">
+        <div class="name">Свободное время</div>
+        <div class="desc">В профиле репетитора видно расписание со свободными слотами.</div>
+        <a class="round-btn" asp-controller="Tutors" asp-action="Index">→</a>
+    </div>
+    <div class="step-row">
+        <div class="name">Регистрация</div>
+        <div class="desc">Создайте аккаунт ученика, чтобы бронировать занятия и видеть их историю.</div>
+        <a class="round-btn" asp-controller="Account" asp-action="Register">→</a>
+    </div>
+    <div class="step-row">
+        <div class="name">Подтверждение</div>
+        <div class="desc">Запись подтверждается автоматически, уведомление приходит сразу.</div>
+        <a class="round-btn" asp-controller="Account" asp-action="Login">→</a>
+    </div>
+</section>
