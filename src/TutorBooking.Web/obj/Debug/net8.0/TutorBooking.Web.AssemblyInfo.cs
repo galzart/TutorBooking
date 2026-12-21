@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TutorBooking.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f943b0d15d517057756a106010d75815b3d7aee")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c7b7ab86332414d88c08c05a8e22360be74ac791")]
 [assembly: System.Reflection.AssemblyProductAttribute("TutorBooking.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TutorBooking.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

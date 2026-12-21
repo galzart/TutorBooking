@@ -1,3 +1,79 @@
 .tutor-card { transition: box-shadow .15s; }
 .tutor-card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
 .rating { color: #f5a623; font-weight: 600; }
+
+/* ===== Этап 10. Дизайн-система: цвета, шрифт, кнопки, формы ===== */
+:root {
+  --ink: #0b0b0b;
+  --lime: #e4ff4f;
+  --lime-dark: #d2f031;
+  --gray: #dcdcdc;
+  --soft: #f4f5f6;
+  --radius: 1.5rem;
+  --bs-body-font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-color: #111;
+  --bs-link-color: #111;
+  --bs-link-hover-color: #555;
+  --bs-primary: #0b0b0b;
+  --bs-primary-rgb: 11, 11, 11;
+}
+body { font-family: var(--bs-body-font-family); color: #111; }
+.navbar.bg-primary { background: var(--ink) !important; }
+.navbar .nav-link { color: #fff; }
+
+.btn { border-radius: 999px; font-weight: 600; padding: .5rem 1.25rem; }
+.btn-sm { padding: .3rem .9rem; }
+.btn-primary {
+  --bs-btn-bg: #0b0b0b; --bs-btn-border-color: #0b0b0b; --bs-btn-color: var(--lime);
+  --bs-btn-hover-bg: #2a2a2a; --bs-btn-hover-border-color: #2a2a2a; --bs-btn-hover-color: var(--lime);
+  --bs-btn-active-bg: #000; --bs-btn-active-border-color: #000; --bs-btn-active-color: var(--lime);
+}
+.btn-success {
+  --bs-btn-bg: var(--lime); --bs-btn-border-color: var(--lime); --bs-btn-color: #000;
+  --bs-btn-hover-bg: var(--lime-dark); --bs-btn-hover-border-color: var(--lime-dark); --bs-btn-hover-color: #000;
+  --bs-btn-active-bg: var(--lime-dark); --bs-btn-active-border-color: var(--lime-dark); --bs-btn-active-color: #000;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0b0b0b; --bs-btn-border-color: #0b0b0b;
+  --bs-btn-hover-bg: #0b0b0b; --bs-btn-hover-border-color: #0b0b0b; --bs-btn-hover-color: var(--lime);
+  --bs-btn-active-bg: #0b0b0b; --bs-btn-active-border-color: #0b0b0b; --bs-btn-active-color: var(--lime);
+}
+.btn-link { color: #111; }
+
+.card { border: 0; background: var(--soft); border-radius: var(--radius); }
+.form-control, .form-select { border-radius: .9rem; border-color: #d5d5d5; }
+.form-control:focus, .form-select:focus { border-color: #0b0b0b; box-shadow: 0 0 0 .2rem rgba(228, 255, 79, .6); }
+.form-check-input:checked { background-color: #0b0b0b; border-color: #0b0b0b; }
+.alert { border: 0; border-radius: 1rem; }
+
+.tutor-card { transition: box-shadow .15s; }
+.tutor-card:hover { box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12); }
+.rating { color: #111; font-weight: 700; }
+
+/* ===== Этап 11. Навигация-«таблетки» ===== */
+.site-header { padding: 1rem 0 .5rem; background: #fff; }
+.site-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; flex: 1 1 0; margin: 0; padding: 0; list-style: none; }
+.nav-group.right { justify-content: flex-end; }
+.nav-group form { margin: 0; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: .35rem; background: var(--soft); color: #111;
+  border: 1px solid transparent; border-radius: 999px; padding: .4rem 1rem; font-family: inherit;
+  font-size: .9rem; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.nav-pill:hover { background: var(--gray); color: #111; }
+.nav-pill.outline { background: #fff; border-color: #111; }
+.nav-pill.lime { background: var(--lime); font-weight: 700; }
+.nav-pill.lime:hover { background: var(--lime-dark); }
+.brand-pill {
+  display: inline-flex; align-items: center; gap: .6rem; background: var(--ink); color: #fff;
+  border-radius: 999px; padding: .55rem 1.4rem; font-weight: 700; text-decoration: none;
+}
+.brand-pill:hover { color: #fff; }
+.brand-mark { width: .85rem; height: .85rem; background: var(--lime); border-radius: .2rem; display: inline-block; transform: rotate(45deg); }
+.nav-user { font-size: .9rem; color: #555; padding: 0 .4rem; }
+@media (max-width: 991.98px) {
+  .brand-pill { order: -1; }
+  .nav-group { flex: 1 1 100%; }
+  .nav-group.right { justify-content: flex-start; }
+}
