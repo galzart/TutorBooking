@@ -46,7 +46,7 @@
                 <div class="rating">@(t.ReviewCount > 0 ? $"★ {t.Rating:0.0} ({t.ReviewCount})" : "Пока нет отзывов")</div>
             </div>
             <div class="text-end">
-                <div class="h5">@t.Price ₽/час</div>
+                <div class="price-pill mb-2">@t.Price ₽/час</div>
                 <a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@t.Id">Расписание и запись</a>
             </div>
         </div></div>

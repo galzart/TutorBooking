@@ -148,3 +148,14 @@ body { font-family: var(--bs-body-font-family); color: #111; }
   .step-row { grid-template-columns: 1fr auto; }
   .step-row .desc { grid-column: 1; }
 }
+
+/* ===== Этап 14. Оформление внутренних страниц ===== */
+.tutor-card { background: var(--soft); }
+.price-pill { display: inline-block; background: var(--ink); color: var(--lime); border-radius: 999px; padding: .3rem .9rem; font-weight: 700; }
+h1.h3, h1.h4 { font-weight: 600; }
+.table { --bs-table-bg: transparent; }
+.table thead th { font-weight: 500; color: #666; font-size: .85rem; border-bottom: 1px solid #111; }
+.list-group-item { border: 0; border-radius: .9rem !important; margin-bottom: .35rem; background: var(--soft); }
+.border-bottom { border-color: #ddd !important; }
+.badge.text-bg-secondary { background: var(--gray) !important; color: #111 !important; }
+.badge.text-bg-light { background: var(--soft) !important; }

@@ -28,3 +28,8 @@ dotnet run --project src/TutorBooking.Web
 ```bash
 dotnet test
 ```
+
+## Дизайн
+
+Оформление выполнено по макету лендинга: чёрный и лаймовый акценты, скруглённые карточки, навигация-«таблетки», шрифт Manrope.
+Стили лежат в `src/TutorBooking.Web/wwwroot/css/site.css`, главная страница - `Views/Home/Index.cshtml`, макет - `Views/Shared/_Layout.cshtml`.
